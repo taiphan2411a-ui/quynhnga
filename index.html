@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Mời công chúa mở khóa trái tim</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at top, #3a003a, #000);
+  overflow: hidden;
+  color: white;
+}
+
+/* Màn khóa */
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  z-index: 10;
+}
+
+.lock-screen h1 {
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.lock-screen input {
+  padding: 12px 20px;
+  font-size: 18px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  text-align: center;
+}
+
+.lock-screen button {
+  padding: 10px 25px;
+  border-radius: 20px;
+  border: none;
+  background: hotpink;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Nội dung sau mở khóa */
+.content {
+  display: none;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 5;
+}
+
+.center img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid pink;
+  box-shadow: 0 0 30px hotpink;
+}
+
+.center h2 {
+  margin-top: 20px;
+  font-size: 26px;
+  color: pink;
+}
+
+/* Trái tim bay */
+.heart {
+  position: absolute;
+  color: hotpink;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-800px) scale(1.8);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MÀN KHÓA -->
+<div class="lock-screen" id="lock">
+  <h1>🔒 MỞ KHÓA TRÁI TIM</h1>
+  <input type="password" id="pass" placeholder="Nhập mật mã">
+  <button onclick="unlock()">Xác nhận</button>
+  <p>💗 Mời công chúa của anh chạm khẽ trái tim</p>
+</div>
+
+<!-- SAU MỞ KHÓA -->
+<div class="content" id="content">
+  <div class="center">
+    <img src="qngactee.jpg" alt="Người ấy">
+    <h2>Quan điểm của anh là bảo vệ cô gái của anh trước, dù em có đúng hay có sai thì anh vẫn luôn đứng về phía em trước, nếu như em sai anh vẫn sẽ giữ vững quan điểm của anh vì chỉ có anh mới khuyên bảo cô gái của chính anh và anh không cho phép bất kỳ ai làm em tổn thương. Anh làm vậy cũng chỉ vì không muốn người con gái của anh phải chịu ấm ức và rơi lệ trước những kẻ khác, nên hãy cứ yên tâm mà tin tưởng ở anh anh sẵn sàng mặc váy để đấm con đàn bà làm em tổn thương. Anh yêu em 💖</h2>
+  </div>
+</div>
+
+<script>
+const PASSWORD = "020811"; // 🔑 ĐỔI MẬT MÃ Ở ĐÂY
+
+function unlock() {
+  const input = document.getElementById("pass").value;
+  if (input === PASSWORD) {
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("content").style.display = "block";
+    startHearts();
+  } else {
+    alert("Sai mật mã rồi 😢");
+  }
+}
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "-20px";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }, 150);
+}
+</script>
+
+</body>
+</html>
